@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Gerry & Nurul</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #5A716A;   
+            --secondary: #E3E7D3; 
+            --accent: #D4A373;    
+            --bg-light: #F4F6F0;  
+            --text-dark: #333333;
+        }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        h1, h2, h3, .script-font { font-family: 'Playfair Display', serif; }
+        .app-container { max-width: 500px; margin: 0 auto; background-color: white; box-shadow: 0 0 20px rgba(0,0,0,0.1); position: relative; }
+        
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(rgba(90, 113, 106, 0.7), rgba(90, 113, 106, 0.7)), url('https://i.imgur.com/AfJZJ9u.jpeg') center/cover;
+            color: white; padding: 2rem;
+        }
+        .hero h1 { font-size: 3.5rem; margin: 10px 0; }
+        .hero p.tagline { font-size: 0.9rem; letter-spacing: 2px; }
+        
+        .guest-box { background-color: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px); padding: 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.3); margin-top: 30px; width: 90%; }
+        .guest-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); font-weight: bold; margin-top: 5px; }
+        
+        .btn-open { margin-top: 30px; padding: 12px 30px; background-color: var(--accent); color: white; border: none; border-radius: 30px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(212, 163, 115, 0.4); animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        .hidden-content { display: none; }
+        
+        section { padding: 50px 30px; text-align: center; }
+        .section-title { color: var(--primary); font-size: 2rem; margin-bottom: 20px; }
+        .ayat-section { background-color: var(--secondary); color: var(--primary); }
+        .ayat-text { font-style: italic; margin: 15px 0; font-size: 0.9rem;}
+        
+        .person { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .person h3 { color: var(--primary); font-size: 1.5rem; margin-top:15px; }
+        .person p { font-size: 0.85rem; color: #666; }
+        .ampersand { font-size: 3rem; color: var(--accent); line-height: 0.5; margin-bottom: 20px;}
+        
+        .photo-circle { width: 120px; height: 120px; background-color: var(--secondary); border-radius: 50%; margin: 0 auto; border: 4px solid var(--primary); overflow: hidden; }
+        .photo-circle img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+        
+        .event-section { background-color: var(--primary); color: white; }
+        .event-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+        .event-card h3 { color: var(--accent); margin-bottom: 10px; }
+        
+        .map-responsive { overflow: hidden; padding-bottom: 56.25%; position: relative; height: 0; margin-top: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .map-responsive iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; border: 0; }
+        
+        .btn-maps { display: inline-block; margin-top: 15px; padding: 10px 20px; background-color: white; color: var(--primary); text-decoration: none; border-radius: 5px; font-weight: 600; font-size: 0.85rem; }
+        
+        .bank-card { background-color: var(--bg-light); border-left: 4px solid var(--accent); padding: 15px 20px; border-radius: 8px; margin: 15px 0; text-align: left; }
+        .bank-name { display: flex; align-items: center; margin-bottom: 5px; }
+        .bank-logo { height: 20px; width: auto; object-fit: contain; }
+        .copy-btn { background-color: var(--primary); color: white; border: none; padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; float: right; }
+        .btn-rsvp { display: inline-block; padding: 12px 30px; background-color: var(--primary); color: white; text-decoration: none; border-radius: 30px; font-weight: 600; width: 100%; margin-top: 10px; }
+        
+        .intimate-note { background-color: var(--secondary); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px dashed var(--primary); }
+        .intimate-note h4 { color: var(--primary); font-size: 0.9rem; margin-bottom: 5px; }
+        .intimate-note p { font-size: 0.8rem; color: var(--text-dark); }
+
+        footer { background-color: var(--text-dark); color: white; text-align: center; padding: 30px; font-size: 0.8rem; padding-bottom: 80px; }
+
+        .music-btn { position: fixed; bottom: 20px; right: 20px; background-color: var(--accent); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; display: none; align-items: center; justify-content: center; }
+        @media (min-width: 500px) { .music-btn { right: calc(50% - 230px); } }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <audio id="bgMusic" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <section class="hero" id="cover">
+        <p class="tagline">BISMILLAH, UNLOCKING A NEW CHAPTER!</p>
+        <h1>Gerry<br>&<br>Nurul</h1>
+        
+        <div class="guest-box">
+            <p style="font-size:0.85rem">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <div class="guest-name" id="namaTamuDisplay">Tamu Spesial Kami</div>
+        </div>
+
+        <button class="btn-open" onclick="bukaUndangan()"><i class="fas fa-envelope-open-text"></i> Buka Undangan</button>
+    </section>
+
+    <div id="mainContent" class="hidden-content">
+        
+        <section class="ayat-section">
+            <i class="fas fa-quote-left" style="color: var(--accent); font-size: 1.5rem;"></i>
+            <h2 class="script-font" style="margin-top: 10px;">Assalamu'alaikum Wr. Wb.</h2>
+            <p class="ayat-text">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri..."</p>
+            <p><strong>QS. Ar-Rum: 21</strong></p>
+            <p style="font-size: 0.75rem; opacity: 0.8; margin-top: 15px;">Disclaimer: Akhirnya kami menemukan player 2 untuk menemani ibadah terpanjang ini.</p>
+        </section>
+
+        <section>
+            <h2 class="section-title">Meet The Duo</h2>
+            
+            <div class="person">
+                <div class="photo-circle"><img src="https://i.imgur.com/qqWQCBq.png" alt="Gerry Filiestianto"></div>
+                <h3>Gerry Filiestianto</h3>
+                <p>Putra dari<br>Bpk. Siswanto & Ibu Euis Hayati</p>
+                <p style="font-style: italic; font-size: 0.75rem; margin-top:10px">"Tukang analisis data yang akhirnya berani menganalisis masa depan berdua."</p>
+            </div>
+
+            <div class="ampersand">&</div>
+
+            <div class="person">
+                <div class="photo-circle"><img src="https://i.imgur.com/0zeE0hq.png" alt="Nurul Karima Sakinati"></div>
+                <h3>Nurul Karima Sakinati</h3>
+                <p>Putri dari<br>Bpk. Wibowo Hindarto & Ibu Yanti Juwita, S.Pd.</p>
+                <p style="font-style: italic; font-size: 0.75rem; margin-top:10px">"Partner setia yang jago bikin hari-hari lebih tertata."</p>
+            </div>
+        </section>
+
+        <section class="event-section">
+            <h2 class="script-font" style="font-size: 2.5rem; margin-bottom: 20px;">Save The Date!</h2>
+            
+            <div class="event-card">
+                <h3>Akad Nikah</h3>
+                <p style="font-size: 0.9rem;"><i class="far fa-calendar-alt"></i> Jumat, 3 Juli 2026</p>
+                <p style="font-size: 0.9rem;"><i class="far fa-clock"></i> 09.00 WIB - Selesai</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> <strong>KUA Kec. Batununggal, Kota Bandung</strong><br>Jl. Maleer I No. 26, Kel. Maleer, Kec. Batununggal</p>
+                
+                <div class="map-responsive">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5153.738137648262!2d107.63649978664041!3d-6.924586447799574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e70050f3eb81%3A0xe0450c25467cd91a!2sKantor%20Urusan%20Agama%20(KUA)%20Kecamatan%20Batunuggal!5e0!3m2!1sen!2sid!4v1782036783556!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/3Ee6wn9d8aFaExKY9" class="btn-maps" target="_blank"><i class="fas fa-location-arrow"></i> Buka di Aplikasi Maps</a>
+            </div>
+
+            <div class="event-card">
+                <h3>Syukuran & Walimah</h3>
+                <p style="font-size: 0.9rem;"><i class="far fa-calendar-alt"></i> Sabtu, 4 Juli 2026</p>
+                <p style="font-size: 0.9rem;"><i class="far fa-clock"></i> 08.00 WIB - Selesai</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> <strong>Home Sweet Home - Kediaman Nurul</strong><br>Jl. Labuan Dalam No. 10, Kel. Kebonwaru, Kec. Batununggal, Kota Bandung</p>
+                
+                <div class="map-responsive">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d495.0966764998042!2d107.63746654257834!3d-6.917670799999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7db38f83859%3A0x44f404da0b3e7829!2sJl.%20Labuan%20Dalam%20kel%20No.10%2C%20RT.003%2FRW.004%2C%20Kebonwaru%2C%20Kec.%20Batununggal%2C%20Kota%20Bandung%2C%20Jawa%20Barat%2040272!5e0!3m2!1sen!2sid!4v1782037820324!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/DAx7Lo1fTzLB4Jhg9" class="btn-maps" target="_blank"><i class="fas fa-location-arrow"></i> Buka di Aplikasi Maps</a>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">RSVP & Wedding Gift</h2>
+            
+            <div class="intimate-note">
+                <h4><i class="fas fa-info-circle"></i> Catatan Kehadiran</h4>
+                <p>Dikarenakan adanya keterbatasan tempat dan kuota, acara ini kami selenggarakan secara terbatas (<i>intimate</i>). Oleh karena itu, konfirmasi kehadiranmu sangat berarti agar porsi hidangan pas dan tidak mubazir. Terima kasih atas pengertiannya!</p>
+            </div>
+
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">Tolong konfirmasi kehadiranmu melalui tombol di bawah ini ya!</p>
+            
+            <!-- Link GForm sudah disematkan di sini -->
+            <a href="https://forms.gle/4eGJ8tsTaxSzAcYa6" class="btn-rsvp" target="_blank"><i class="far fa-check-circle"></i> Isi Form Kehadiran (RSVP)</a>
+
+            <div style="margin: 40px 0; border-top: 1px dashed #ccc;"></div>
+            <p style="font-size: 0.9rem;">Buat yang belum bisa hadir, doa kalian sudah lebih dari cukup. Namun, jika ingin menitipkan tanda kasih, bisa melalui e-wallet atau rekening di bawah ini:</p>
+
+            <div class="bank-card">
+                <button class="copy-btn" onclick="copyRekening('rekMandiri')"><i class="far fa-copy"></i> Salin</button>
+                <div class="bank-name"><img src="https://i.imgur.com/zO4wlCa.png" alt="Bank Mandiri" class="bank-logo"></div>
+                <p style="font-size: 1.2rem; letter-spacing: 2px;" id="rekMandiri">1660007398647</p>
+                <p style="font-size: 0.85rem;">a.n Gerry Filiestianto</p>
+            </div>
+
+            <div class="bank-card">
+                <button class="copy-btn" onclick="copyRekening('rekBNI')"><i class="far fa-copy"></i> Salin</button>
+                <div class="bank-name"><img src="https://i.imgur.com/g3C47cO.png" alt="BNI" class="bank-logo"></div>
+                <p style="font-size: 1.2rem; letter-spacing: 2px;" id="rekBNI">2035605605</p>
+                <p style="font-size: 0.85rem;">a.n Gerry Filiestianto</p>
+            </div>
+
+            <div class="bank-card">
+                <button class="copy-btn" onclick="copyRekening('rekHana')"><i class="far fa-copy"></i> Salin</button>
+                <div class="bank-name"><img src="https://i.imgur.com/0w01Wwl.png" alt="KEB Hana Bank" class="bank-logo"></div>
+                <p style="font-size: 1.2rem; letter-spacing: 2px;" id="rekHana">11265035850</p>
+                <p style="font-size: 0.85rem;">a.n Gerry Filiestianto</p>
+            </div>
+
+            <div class="bank-card">
+                <button class="copy-btn" onclick="copyRekening('rekSea')"><i class="far fa-copy"></i> Salin</button>
+                <div class="bank-name"><img src="https://i.imgur.com/2BXemyh.png" alt="SeaBank" class="bank-logo"></div>
+                <p style="font-size: 1.2rem; letter-spacing: 2px;" id="rekSea">901965794332</p>
+                <p style="font-size: 0.85rem;">a.n Nurul Karima Sakinati</p>
+            </div>
+
+            <div class="bank-card">
+                <button class="copy-btn" onclick="copyRekening('rekGopay')"><i class="far fa-copy"></i> Salin</button>
+                <div class="bank-name"><img src="https://i.imgur.com/nChZ2AK.png" alt="GoPay" class="bank-logo"></div>
+                <p style="font-size: 1.2rem; letter-spacing: 2px;" id="rekGopay">089648172131</p>
+                <p style="font-size: 0.85rem;">a.n Nurul Karima Sakinati</p>
+            </div>
+
+            <p style="font-size: 0.75rem; color: #888; margin-top:20px;">(Terima kasih banyak, sangat membantu nambah modal berumah tangga! 😆)</p>
+        </section>
+
+        <footer>
+            <p class="script-font" style="font-size: 1.5rem;">Gerry & Nurul</p>
+            <p style="margin-top: 5px;">Made with ❤️ by the Groom & Bride</p>
+        </footer>
+    </div>
+</div>
+
+<script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const nama = urlParams.get('to');
+        if (nama) {
+            const namaFormat = nama.replace(/_|\+/g, ' ');
+            document.getElementById('namaTamuDisplay').innerText = namaFormat;
+        }
+    };
+
+    function bukaUndangan() {
+        const mainContent = document.getElementById('mainContent');
+        mainContent.style.display = 'block';
+        window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+
+        bgMusic.play().catch(error => {
+            console.log("Browser memblokir autoplay audio:", error);
+        });
+        isPlaying = true;
+        musicBtn.style.display = 'flex';
+    }
+
+    function toggleMusic() {
+        if (isPlaying) {
+            bgMusic.pause();
+            musicBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+        } else {
+            bgMusic.play();
+            musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+        }
+        isPlaying = !isPlaying;
+    }
+
+    function copyRekening(idElement) {
+        const noRek = document.getElementById(idElement).innerText;
+        navigator.clipboard.writeText(noRek).then(() => {
+            alert("Nomor berhasil disalin: " + noRek);
+        }).catch(err => {
+            console.error('Gagal menyalin text: ', err);
+        });
+    }
+</script>
+
+</body>
+</html>
